@@ -60,7 +60,7 @@ Todas as sessões de agente da AP2 estão em [`prompts/sessoes/`](../../prompts/
 | Claude Code (`claude-opus-5-5`, VS Code), de 17 a 25/11 |      16 |   5.202 | 2.291.991 |   8.944.295 / 421.868.106 | não informado pela extensão |
 | Antigravity (`gemini-3-8-flash`), 28/10                 |       1 | 784.124 |    18.501 |             — / 3.577.710 | US$ 2,15                    |
 
-A sessão de fechamento de 30/11 está na tabela do `custos.md`. Quase todo o volume é leitura de cache, porque as sessões longas releem o contexto a cada passo. Os commits gerados por outra ferramenta (`Agent: GPT-6`, PR #46) ainda não têm sessão registrada; veja o [TASKS.md](../../TASKS.md).
+A sessão de fechamento de 30/11 está na tabela do `custos.md`. Quase todo o volume é leitura de cache, porque as sessões longas releem o contexto a cada passo. Os commits gerados por outra ferramenta (`Agent: GPT-6`, PR #46) têm só um resumo reconstruído da sessão ([`2026-11-24-chatgpt-pr-46.md`](../../prompts/sessoes/2026-11-24-chatgpt-pr-46.md)), sem tokens nem custo.
 
 ## 5. O que fica pendente
 

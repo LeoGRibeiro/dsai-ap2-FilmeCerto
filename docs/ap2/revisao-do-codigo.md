@@ -55,7 +55,7 @@ Quase todo o código da AP2 foi gerado por agentes: Claude Code (`claude-opus-5-
 
 | Gravidade       | Achado                                                                                                                                                                                               | Situação                                                                                           |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Alta (operação) | A migration `20261125120000_avisos_episodios_politicas` não estava aplicada na produção: sem a política de insert, o início não grava avisos de episódio, e o cartão do PR #56 nunca aparece no site | aplicar com `pnpm exec supabase db push`; o dry-run mostra só ela pendente                         |
+| Alta (operação) | A migration `20261125120000_avisos_episodios_politicas` não estava aplicada na produção: sem a política de insert, o início não grava avisos de episódio, e o cartão do PR #56 nunca aparece no site | aplicada em 30/11 com `pnpm exec supabase db push` (15 de 15 em `migration list --linked`)         |
 | Baixa           | `registrar_clima` aceita só respostas válidas, mas não limita quantas vezes a mesma conta conta um clima; quem chamar a RPC em laço infla o `/metricas`                                              | registrado nas [notas de passagem](notas-de-passagem.md)                                           |
 | Baixa           | A migration `20261124145207` (PR #46) tem BOM no início e foi publicada sem comentários                                                                                                              | comentários adicionados pela `20261125120000`; o BOM fica, porque migration publicada não se edita |
 
@@ -63,4 +63,4 @@ Quase todo o código da AP2 foi gerado por agentes: Claude Code (`claude-opus-5-
 
 - Limitações de produto do teste de 24/11: filtro por idade aceito pelo TMDB com a classificação mais baixa, duração de série distorcida pelo último episódio, "Sozinho" na noite a dois e "★ 0.0" em série sem votos. Estão na seção 5 das [notas de passagem](notas-de-passagem.md).
 - A troca de resposta do wizard ainda leva cerca de 0,3 s, acima dos 100 ms da spec `navegacao-rapida`.
-- A sessão do GPT-6 que gerou o PR #46 não foi registrada em `prompts/sessoes/`.
+- A sessão do GPT-6 que gerou o PR #46 foi registrada em 30/11 (PR #58) como um resumo reconstruído depois ([`2026-11-24-chatgpt-pr-46.md`](../../prompts/sessoes/2026-11-24-chatgpt-pr-46.md)), não como a exportação da conversa, e sem tokens nem custo, que a ferramenta não mostrou.

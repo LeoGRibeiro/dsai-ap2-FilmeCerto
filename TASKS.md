@@ -58,14 +58,13 @@
 
 Tabela completa na seção 4 do [relatório final](docs/ap2/relatorio-final.md). Abaixo do mínimo: linhas novas (17.466 de 100 mil), parcela do Lucas (8,2%) e frequência nas semanas entre o Portão 1 e 16/11. O resto está acima do mínimo.
 
+- [x] **Depois do fechamento (30/11):** `chore/entrega-final` mesclada (PR #57), migration `20261125120000` aplicada na produção (15 de 15 em `migration list --linked`) e sessão do GPT-6 registrada pelo Lucas (PR #58) como resumo reconstruído, sem tokens. O commit do #58 tinha regravado o `custos.md` com acentos quebrados e BOM, e foi corrigido na própria branch antes do merge.
+
 ### Próximo passo (entrega hoje, 30/11, 23h59; apresentação em 01/12)
 
-1. **Leonardo:** `pnpm exec supabase db push` para aplicar a `20261125120000` (o dry-run mostra só ela) e conferir com `supabase migration list --linked`.
-2. **Lucas:** aprovar o PR de `chore/entrega-final` e mesclar **pelo terminal**, com trailers (seção 0 do AGENTS.md). Depois, `/api/health` tem que devolver o SHA do merge.
-3. **Leonardo:** abrir o PR de volta ao repositório original (`sandroccosta/dsai-ap1--FilmeCerto-`), da `main` do fork, com o texto das [notas de passagem](docs/ap2/notas-de-passagem.md) no corpo.
-4. **Lucas:** registrar a sessão do GPT-6 que gerou o PR #46 em `prompts/sessoes/` e a linha em `prompts/custos.md` (pendente desde 24/11).
-5. **Os dois, para 01/12:** ensaiar a demonstração de 12 minutos na URL pública (wizard em 4 cliques, "Esse não", série, noite a dois, filtro por idade, `/metricas`) e a defesa das decisões. Cada um precisa saber explicar o código que o agente escreveu.
-6. **Depois da entrega:** as limitações da seção 5 das notas de passagem, cada uma com issue.
+1. **Leonardo:** abrir o PR de volta ao repositório original (`sandroccosta/dsai-ap1--FilmeCerto-`), da `main` do fork, com o resumo das [notas de passagem](docs/ap2/notas-de-passagem.md) no corpo.
+2. **Os dois, para 01/12:** ensaiar a demonstração de 12 minutos na URL pública (wizard em 4 cliques, "Esse não", série, noite a dois, filtro por idade, `/metricas`) e a defesa das decisões. Cada um precisa saber explicar o código que o agente escreveu.
+3. **Depois da entrega:** as limitações da seção 5 das notas de passagem, cada uma com issue.
 
 ### Pendente de configuração manual
 
@@ -73,7 +72,7 @@ Tabela completa na seção 4 do [relatório final](docs/ap2/relatorio-final.md).
 - [ ] Liberar o `/metricas` para o Lucas e os clientes: a pessoa cria conta no site e alguém roda no SQL Editor:
       `insert into public.equipe_metricas (usuario_id) select id from auth.users where email = '<e-mail>' on conflict do nothing;`
 - [ ] Previews da Vercel quebrados: o ambiente **Preview** não tem `NEXT_PUBLIC_SUPABASE_URL` nem `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (o preview do PR #43 deu `EnvError` em 23/11). Para testar um PR antes do merge, copiar as variáveis de Production para Preview no painel da Vercel.
-- [ ] Depois do merge de cada PR com migration nova: `pnpm exec supabase db push` (confira antes com `--dry-run`). Em 30/11, `supabase migration list --linked` mostrou 14 de 15: falta a `20261125120000`.
+- [ ] Depois do merge de cada PR com migration nova: `pnpm exec supabase db push` (confira antes com `--dry-run`). Em 30/11, depois do push, `supabase migration list --linked` mostra 15 de 15.
 
 ## Plano até a entrega
 
