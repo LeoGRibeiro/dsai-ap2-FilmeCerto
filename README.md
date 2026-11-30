@@ -29,25 +29,25 @@ O pedido dos clientes tem um filtro: cada mudança precisa ajudar a pessoa a **d
 - **"O que ver hoje?"** (pedido 3.2 e 3.4): um botão no topo do início abre um wizard de três perguntas (humor, experiência e companhia), uma por tela, com "Voltar". Em 4 cliques ele mostra um filme com o motivo, onde assistir, o trailer e a hora em que termina se começar agora. "Esse não" pede o motivo e troca a sugestão por outra que corrige esse motivo, agora com mais duas opções menores, até o limite de trocas. "Já vi" tira o título da noite e oferece marcar "Já assisti". Nada do wizard vira preferência: as respostas ficam só no endereço. O mapeamento das respostas para gêneros, tom e classificação está em tabela na spec [`2026-11-18-wizard-noite`](SPEC/2026-11-18-wizard-noite.md).
 - **"Até que horas?"**: um ajuste opcional no resultado que só sugere títulos que terminam a tempo. Dá para escolher um tempo a partir de agora (1h30 a 3h, com o horário de término ao lado) ou outro horário no seletor do celular. A conta é feita no navegador.
 - **Filme ou série** (pedido 3.5): a primeira tela do wizard tem o grupo "Filme ou série?", com Filme já marcado (filme continua em 4 cliques; série, em 5). Para série, o wizard usa um mapeamento próprio de gêneros de TV e mostra a duração do episódio. Séries têm página própria (`/serie/[id]`), com a situação da série, o tempo de cada temporada e a página de cada temporada com os episódios (`/serie/[id]/temporada/[n]`). Reações e listas aceitam séries, o início tem a seção "Séries para hoje à noite" e a busca por nome tem a aba "Séries".
-- **Acompanhar série** (primeira parte, PR #46): a página da série tem o botão "Avisar sobre novos episódios" (depois, "Acompanhando"), que guarda a série na conta (tabela `acompanhamentos_series`). A verificação periódica de episódios novos e a tela de avisos ainda não foram feitas; o plano está na spec [`2026-11-24-aviso-episodio-novo`](SPEC/2026-11-24-aviso-episodio-novo.md).
+- **Acompanhar série e aviso de episódio novo** (PRs #46 e #56): a página da série tem o botão "Avisar sobre novos episódios" (depois, "Acompanhando"). Ao abrir o início, o app confere no TMDB as séries acompanhadas e mostra o cartão "Episódios novos" com até 3 episódios que já estrearam, cada um com "Ver temporada" e "Marcar como lido". Specs [`2026-11-24-aviso-episodio-novo`](SPEC/2026-11-24-aviso-episodio-novo.md) e [`2026-11-25-avisos-episodios`](SPEC/2026-11-25-avisos-episodios.md).
 - **Filtro por idade e classificação indicativa** (pedido novo do cliente, 23/11): as páginas de filme e de série mostram o selo da classificação ("14") ao lado da nota. No `/perfil`, a seção "Conteúdo sensível" tem quatro opções: sem filtro (padrão), até 10 anos, até 14 anos e sem conteúdo +18. Com filtro, as recomendações (início, wizard, "Me surpreenda", noite a dois e parecidos) só trazem o que está dentro da idade; o que passa do limite abre só pela busca ou pelo link direto, com um aviso no topo; e o que é +18 some de tudo, sem imagens, e o link direto mostra só "Este título não está disponível com o filtro desta conta".
 - **Navegação rápida** (#42): cada clique na área logada troca a tela na hora, com um esqueleto no formato da página, e o servidor valida a sessão sem ir ao Auth a cada requisição. Medido na produção: do clique à tela nova, de 0,5–1,8 s para 2–36 ms nos links do topo e dos cartões, e de 0,8–1,2 s para 0,3–0,4 s nas respostas do wizard.
 - **Acessibilidade do wizard**: navegação por teclado e foco levado para a etapa nova em "Esse não" e "Já vi".
 - **"Vou ver esse!" e "Como foi?"** (pedido 3.3): a escolha da noite fica registrada, e na volta ao app o início pergunta como foi. "Amei", "Gostei" ou "Não é pra mim" viram reação e marcam o título como "Já assisti", sem a pessoa precisar voltar à página do filme.
-- **Compartilhar**: depois da escolha, "Compartilhar" manda "Hoje vamos ver {título}, termina às {hora}" pela Web Share API ou pelo WhatsApp.
-- **Noite a dois** (pedido 3.6): "Vamos escolher juntos" cria uma sala com link; cada pessoa responde no próprio celular e o app sugere um filme que combine as duas respostas, com o motivo. A sala expira e as respostas não viram preferência.
+- **Compartilhar**: depois da escolha, "Compartilhar" manda "Hoje vamos ver {título}, termina às {hora}" pela Web Share API ou pelo WhatsApp. O link abre uma página pública do título, que funciona sem conta.
+- **Noite a dois** (pedido 3.6): "Vamos escolher juntos" cria uma sala com link; cada pessoa responde no próprio celular e o app sugere um filme que combine as duas respostas, com o motivo. A sala expira e as respostas não viram preferência. Quem recebe o link e não tem conta cria a conta e volta direto para a sala.
 - **Métricas de uso** (pedido 3.1): o app registra eventos anônimos de uso, e a página `/metricas` (só para a equipe) mostra os totais, o funil do wizard (abriu → recomendação → "Vou ver esse!"), as trocas por motivo, as respostas do "Como foi?" e os trailers por origem.
 - **Qualidade e processo**: deploy próprio (Vercel + Supabase), `next` atualizado para 16.4.6 (dois alertas críticos de segurança), e o CI passou a medir cobertura das linhas novas, duplicação (`jscpd`, limite de 5%), segredos no histórico (`gitleaks`) e alertas críticos de dependências.
 
 ### Quanto código entrou
 
-`cloc --diff` contra a linha de base `4ac8b98` (10.643 linhas de código), sem Markdown, JSON, YAML, CSV, texto, SVG, lockfiles e `prompts/`. Medido em 24/11 na `main` (`7038a2e`, depois do PR #46):
+`cloc --diff` contra a linha de base `4ac8b98` (10.643 linhas de código), sem Markdown, JSON, YAML, CSV, texto, SVG, lockfiles e `prompts/`. Medido em 30/11 na `main` (`8084264`):
 
 | Parte                           | Arquivos novos | Linhas novas | Linhas alteradas | Linhas removidas |
 | ------------------------------- | -------------: | -----------: | ---------------: | ---------------: |
-| Aplicação, migrations e scripts |            113 |        6.684 |              184 |              196 |
-| Testes (`tests/`)               |             80 |        8.869 |               30 |               32 |
-| **Total**                       |        **193** |   **15.553** |          **214** |          **228** |
+| Aplicação, migrations e scripts |            121 |        7.185 |              196 |              196 |
+| Testes (`tests/`)               |             94 |       10.281 |               36 |               32 |
+| **Total**                       |        **215** |   **17.466** |          **232** |          **228** |
 
 Comando (o executável do `cloc` 1.98 fica fora do repositório):
 
@@ -62,24 +62,27 @@ A linha "Aplicação" acrescenta `tests` ao `--exclude-dir`, e a linha "Testes" 
 
 Cada funcionalidade tem issue, spec commitada antes do código e PR aprovado pelo outro integrante. As regras de trabalho estão em [`AGENTS.md`](AGENTS.md), e o plano e o estado, em [`TASKS.md`](TASKS.md).
 
-### Situação dos critérios na entrega (24/11)
+### Situação dos critérios na entrega (30/11)
 
-Medido na `main` em `7038a2e`, com os comandos da seção 0 e da seção 10 do [`AGENTS.md`](AGENTS.md):
+Medido na `main` em `8084264`, com os comandos da seção 0 e da seção 10 do [`AGENTS.md`](AGENTS.md). A análise de cada critério está no [relatório final](docs/ap2/relatorio-final.md).
 
 | Critério                                  | Mínimo       | Medido                                                                            |
 | ----------------------------------------- | ------------ | --------------------------------------------------------------------------------- |
-| Linhas novas (`cloc --diff`)              | 100 mil      | 15.553 (abaixo)                                                                   |
-| Commits com `Agent:` e `Spec:`            | 80%          | 210 de 248 (84,7%), pelo parser de trailers do git                                |
-| Parcela de commits de cada integrante     | 30% cada     | Leonardo 229, Lucas 18 (7,3%, abaixo), 1 sem autor identificado                   |
+| Linhas novas (`cloc --diff`)              | 100 mil      | 17.466 (abaixo)                                                                   |
+| Commits com `Agent:` e `Spec:`            | 80%          | 238 de 281 (84,7%), pelo parser de trailers do git                                |
+| Parcela de commits de cada integrante     | 30% cada     | Leonardo 257, Lucas 23 (8,2%, abaixo), 1 sem autor identificado                   |
 | Spec antes do código                      | 100%         | cada spec da AP2 num commit só dela, antes do primeiro commit que a cita          |
-| Mediana do tamanho dos commits            | < 400 linhas | 110 (medido em 24/11, antes do PR #46)                                            |
-| Dias com commit                           | 2 por semana | 17, 18, 19, 20, 23 e 24/11                                                        |
-| Cobertura das linhas novas                | 70%          | 92,1% (medido em 24/11, antes do PR #46, que entrou sem testes)                   |
-| Duplicação (`jscpd`, no CI)               | até 5%       | 1,04%                                                                             |
-| CI                                        | verde / 80%  | `main` verde; 86% dos builds verdes                                               |
+| Mediana do tamanho dos commits            | < 400 linhas | 108 (240 commits sem os merges)                                                   |
+| Dias com commit                           | 2 por semana | 17, 18, 19, 20, 23, 24, 25 e 27/11                                                |
+| Cobertura das linhas novas                | 70%          | 91,4% (1.441 de 1.576)                                                            |
+| Duplicação (`jscpd`, no CI)               | até 5%       | 1,12%                                                                             |
+| CI                                        | verde / 80%  | `main` verde; 89 de 101 builds verdes (88%)                                       |
+| Merges por PR aprovado                    | 100%         | 32 de 32                                                                          |
 | Segredos e alertas críticos               | zero         | `gitleaks` sem vazamento; 0 alertas críticos                                      |
-| URL pública com o último commit da `main` | no ar        | `/api/health` devolve `7038a2e`                                                   |
+| URL pública com o último commit da `main` | no ar        | `/api/health` devolve `8084264`                                                   |
 | Sessões e custos registrados              | 100%         | [`prompts/sessoes/`](prompts/sessoes/) e [`prompts/custos.md`](prompts/custos.md) |
+
+Documentos da entrega: [notas de passagem para os clientes](docs/ap2/notas-de-passagem.md) (o que mudou, rollback e custo em tokens), [revisão do código gerado](docs/ap2/revisao-do-codigo.md) e [relatório final](docs/ap2/relatorio-final.md).
 
 ## Como funciona
 

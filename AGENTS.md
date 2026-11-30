@@ -91,7 +91,8 @@ git shortlog -sn 4ac8b98..origin/main
 | Clientes (autores da AP1, **não** escrevem código) | Alexsandro Costa ([@sandroccosta](https://github.com/sandroccosta)) e Jonathan Fagundes ([@jonathanfufu](https://github.com/jonathanfufu)) |
 | Professor | Gustavo Pinto |
 
-- **Prazo final:** 30/11/2026 (adiado de 24/11, avisado em 24/11).
+- **Prazo final:** 30/11/2026, 23h59 (adiado de 24/11, avisado em 24/11). Entrega depois do prazo é aceita, mas não pontua.
+- **Apresentação:** 01/12 (ordem por sorteio, todas as duplas prontas) e 03/12. Demonstração ao vivo de 12 minutos na URL pública e defesa das decisões técnicas e de processo.
 - **Requisitos:** [docs/ap2/pedido-do-cliente.md](docs/ap2/pedido-do-cliente.md), em ordem de prioridade.
 - **Escopo e decisões gerais:** [SPEC/2026-11-17-visao-geral-ap2.md](SPEC/2026-11-17-visao-geral-ap2.md).
 - **Backlog:** issues do GitHub, de #2 a #9.
@@ -232,6 +233,16 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm check:secrets
 | Tokens ou custo registrados em cada sessão | 100% | 2 |
 
 Critério abaixo do mínimo vale zero.
+
+**Entregáveis do Portão 2** (página da disciplina, além das métricas), todos no repositório:
+
+| Entregável | Onde está |
+|---|---|
+| Funcionalidades novas em produção | <https://dsai-ap2-filme-certo.vercel.app> e `/api/health` |
+| Relatório de revisão do código gerado | [docs/ap2/revisao-do-codigo.md](docs/ap2/revisao-do-codigo.md) |
+| Custo de uso medido | [prompts/custos.md](prompts/custos.md) |
+| Relatório final (com dependências novas justificadas e orçamento de tokens) | [docs/ap2/relatorio-final.md](docs/ap2/relatorio-final.md) |
+| PR de volta ao repositório original, com notas de passagem (o que mudou, rollback, custo em tokens) | [docs/ap2/notas-de-passagem.md](docs/ap2/notas-de-passagem.md), no corpo do PR em `sandroccosta/dsai-ap1--FilmeCerto-` |
 
 Contagem de linhas novas (o executável do `cloc` está em `../reservei/cloc-1.98.exe`):
 
