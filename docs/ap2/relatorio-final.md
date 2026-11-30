@@ -42,7 +42,7 @@ Medido com os comandos das seções 0 e 10 do [AGENTS.md](../../AGENTS.md), na `
 | Merges por PR aprovado                | 100%                 | 32 de 32                                                                                                                                 |
 | Segredos e alertas críticos           | zero                 | `gitleaks` sem vazamento; 0 críticos                                                                                                     |
 | URL pública com o último commit       | no ar                | `/api/health` devolve `8084264`                                                                                                          |
-| Tokens por sessão                     | 100%                 | todas as linhas de [`prompts/custos.md`](../../prompts/custos.md), exceto a sessão do GPT-6 do PR #46                                    |
+| Tokens por sessão                     | 100%                 | todas as linhas de [`prompts/custos.md`](../../prompts/custos.md), exceto a sessão do GPT-6 do PR #46, registrada só como resumo         |
 
 **Por que as linhas ficaram longe de 100 mil:** seguimos o filtro do cliente ("ajuda a decidir mais rápido?") e a regra de não inflar linhas. Mais da metade do que escrevemos é teste. Preferimos entregar menos código, com spec e teste para cada parte, a gerar volume.
 
