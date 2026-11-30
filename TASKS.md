@@ -51,35 +51,21 @@
   4. **Menores:** a noite a dois oferece "Sozinho" em "Com quem vai assistir?"; série sem votos mostra "★ 0.0".
 - **Lição de processo (23/11):** `git revert --no-edit` não passa pelo hook `commit-msg` e gera commit sem trailers. Use `git revert --no-commit <sha>` e depois `git commit` com a mensagem e os trailers.
 
-### Situação dos critérios em 24/11 (`main` em `23593a8`)
+- [x] **Correções de 25/11 (PRs #50, #54, #55 e #56, mesclados pelo Lucas em 27/11):** "Muito longo" conferido nos detalhes do TMDB (#49), convite da "Noite a dois" que sobrevive ao cadastro e ao onboarding, página pública do título compartilhado e geração e cartão dos avisos de episódio (critérios 4 a 11 da spec `aviso-episodio-novo`, com testes). Os cinco merges de 27/11 foram feitos pelo botão do GitHub e saíram sem trailers.
+- [x] **Fechamento da entrega (30/11, branch `chore/entrega-final`):** conferência contra a página da disciplina e os slides da aula 9. Registradas as 5 sessões que faltavam (17/11 14:07, 23/11 15:59, 24/11 09:43, a continuação da de 24/11 18:10 e 25/11 18:15; o dia 25/11 não tinha sessão). Escritos os entregáveis do Portão 2: [notas de passagem](docs/ap2/notas-de-passagem.md), [revisão do código gerado](docs/ap2/revisao-do-codigo.md) e [relatório final](docs/ap2/relatorio-final.md), além de AGENTS.md e README com o estado de 30/11. **Achado:** a migration `20261125120000_avisos_episodios_politicas` (PR #56) não estava na produção, então o site não grava avisos de episódio.
 
-| Critério                        | Mínimo     | Medido                                                                    |
-| ------------------------------- | ---------- | ------------------------------------------------------------------------- |
-| Linhas novas (`cloc --diff`)    | 100 mil    | 15.245 (6.376 da aplicação e 8.869 de testes): abaixo                     |
-| Parcela de commits do Lucas     | 30%        | 13 de 240 (5,4%): abaixo                                                  |
-| Trailers (parser do git)        | 80%        | 203 de 240 (84,6%)                                                        |
-| Spec antes do código            | 100%       | 17 de 17 specs da AP2, cada uma num commit só dela, antes de quem a cita  |
-| Mediana do tamanho dos commits  | < 400      | 110 (206 commits sem os merges)                                           |
-| Dias com commit                 | 2/semana   | 17, 18, 19, 20 e 23/11; 24/11                                             |
-| Cobertura das linhas novas      | 70%        | 92,1% (1.288 de 1.399)                                                    |
-| Duplicação (`jscpd`)            | 5%         | 1,04%                                                                     |
-| CI                              | verde, 80% | `main` verde; 70 de 81 builds verdes (86%)                                |
-| URL pública, segredos, críticos | —          | `/api/health` = `23593a8`; gitleaks sem vazamento; 0 críticos (13 _high_) |
+### Situação dos critérios em 30/11
 
-- Os merges dos PRs #37, #39, #41 e #43 foram feitos pelo botão do GitHub e saíram sem trailers. Mesmo assim, a parcela ficou acima de 80%, porque os PRs trouxeram commits com trailers.
+Tabela completa na seção 4 do [relatório final](docs/ap2/relatorio-final.md). Abaixo do mínimo: linhas novas (17.466 de 100 mil), parcela do Lucas (8,2%) e frequência nas semanas entre o Portão 1 e 16/11. O resto está acima do mínimo.
 
-### Próximo passo (entrega adiada para 30/11)
+### Próximo passo (entrega hoje, 30/11, 23h59; apresentação em 01/12)
 
-O prazo foi adiado de 24/11 para **30/11** (avisado em 24/11). Na próxima sessão, começar pelo item 2 e pelo bug #49.
-
-1. [x] **`supabase db push` (24/11):** a migration `20261124145207_aviso_episodio_novo` está na produção, e `/serie/1399` voltou a abrir com o botão "Avisar sobre novos episódios".
-2. **Lucas:** aprovar o PR de `docs/readme-entrega` e mesclar **pelo terminal**, com trailers (seção "Como o Lucas mescla cada PR").
-3. **Lucas:** registrar a sessão do GPT-6 que gerou os commits do PR #46 em `prompts/sessoes/` e a linha em `prompts/custos.md`.
-4. **No fim:** `/api/health` com o SHA da `main` depois do merge, CI verde na `main` e a autoverificação da seção 0 do AGENTS.md.
-5. **Leonardo, próxima sessão:** corrigir o #49 (conferir `duracaoMax` nos detalhes em `src/features/noite/recomendar.ts`, com teste que falha sem a mudança); depois, se valer, os achados 2 a 4 do teste de 24/11, cada um com issue.
-6. **Para quem continuar:** terminar o aviso de episódio novo (critérios 4 a 11 da spec), com testes, para a cobertura das linhas novas não cair.
-7. **Com o prazo novo:** subir as métricas abaixo do mínimo (linhas novas e a parcela de commits do Lucas, que só muda com trabalho real dele).
-8. **Se houver tempo (fora do prazo da spec):** dar retorno visual imediato no cartão de resposta do wizard (`useLinkStatus` do `next/link`), para as respostas passarem a sensação de troca na hora. Precisa de issue e de ajuste na spec `navegacao-rapida`.
+1. **Leonardo:** `pnpm exec supabase db push` para aplicar a `20261125120000` (o dry-run mostra só ela) e conferir com `supabase migration list --linked`.
+2. **Lucas:** aprovar o PR de `chore/entrega-final` e mesclar **pelo terminal**, com trailers (seção 0 do AGENTS.md). Depois, `/api/health` tem que devolver o SHA do merge.
+3. **Leonardo:** abrir o PR de volta ao repositório original (`sandroccosta/dsai-ap1--FilmeCerto-`), da `main` do fork, com o texto das [notas de passagem](docs/ap2/notas-de-passagem.md) no corpo.
+4. **Lucas:** registrar a sessão do GPT-6 que gerou o PR #46 em `prompts/sessoes/` e a linha em `prompts/custos.md` (pendente desde 24/11).
+5. **Os dois, para 01/12:** ensaiar a demonstração de 12 minutos na URL pública (wizard em 4 cliques, "Esse não", série, noite a dois, filtro por idade, `/metricas`) e a defesa das decisões. Cada um precisa saber explicar o código que o agente escreveu.
+6. **Depois da entrega:** as limitações da seção 5 das notas de passagem, cada uma com issue.
 
 ### Pendente de configuração manual
 
@@ -87,7 +73,7 @@ O prazo foi adiado de 24/11 para **30/11** (avisado em 24/11). Na próxima sess�
 - [ ] Liberar o `/metricas` para o Lucas e os clientes: a pessoa cria conta no site e alguém roda no SQL Editor:
       `insert into public.equipe_metricas (usuario_id) select id from auth.users where email = '<e-mail>' on conflict do nothing;`
 - [ ] Previews da Vercel quebrados: o ambiente **Preview** não tem `NEXT_PUBLIC_SUPABASE_URL` nem `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (o preview do PR #43 deu `EnvError` em 23/11). Para testar um PR antes do merge, copiar as variáveis de Production para Preview no painel da Vercel.
-- [ ] Depois do merge de cada PR com migration nova: `pnpm exec supabase db push` (confira antes com `--dry-run`). Em 24/11, `supabase migration list --linked` mostrou as 13 migrations aplicadas.
+- [ ] Depois do merge de cada PR com migration nova: `pnpm exec supabase db push` (confira antes com `--dry-run`). Em 30/11, `supabase migration list --linked` mostrou 14 de 15: falta a `20261125120000`.
 
 ## Plano até a entrega
 
