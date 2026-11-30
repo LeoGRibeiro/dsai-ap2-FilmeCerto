@@ -26,6 +26,7 @@ Como os números foram obtidos:
 | [2026-11-24-1810-claude-code.jsonl](sessoes/2026-11-24-1810-claude-code.jsonl) | claude-code (VS Code) | claude-opus-5-5 | 316 | 80.562 | 329.421 / 28.026.545 | não disponível (extensão VS Code) |
 | [2026-11-24-1904-claude-code-continuacao.jsonl](sessoes/2026-11-24-1904-claude-code-continuacao.jsonl) (continuação da sessão de 24/11 18:10 até 25/11 18:09) | claude-code (VS Code) | claude-opus-5-5 | 66 | 18.922 | 283.259 / 8.614.140 | não disponível (extensão VS Code) |
 | [2026-11-25-1815-claude-code.jsonl](sessoes/2026-11-25-1815-claude-code.jsonl) (+ 3 subagentes em [`2026-11-25-1815-claude-code/subagents/`](sessoes/2026-11-25-1815-claude-code/subagents/)) | claude-code (VS Code) | claude-opus-5-5 | 474 | 199.276 | 856.339 / 28.434.215 | não disponível (extensão VS Code) |
+| [2026-11-30-1517-claude-code.jsonl](sessoes/2026-11-30-1517-claude-code.jsonl) (+ 1 subagente em [`2026-11-30-1517-claude-code/subagents/`](sessoes/2026-11-30-1517-claude-code/subagents/)) | claude-code (VS Code) | claude-opus-5-5, claude-haiku-5-5 | 146 | 79.790 | 178.259 / 9.377.477 | não disponível (extensão VS Code) |
 
 ## AP1 (sessões dos autores originais, herdadas com o fork)
 
